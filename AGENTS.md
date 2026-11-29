@@ -53,6 +53,12 @@ README.md                 # Portfolio overview
 - Validate inputs early: check for expected columns, and report duplicates and unexpected nulls rather than silently dropping rows.
 - Prefer pandas (or the library already in use in the repo) over introducing new data frameworks.
 
+## Automatic ruff checks
+
+- **Git pre-commit hook** (`.pre-commit-config.yaml`): runs `ruff format` and `ruff check --fix` on staged Python files and blocks the commit if problems remain. Install it once per clone with `uv run python -m pre_commit install`. Never bypass it with `--no-verify`.
+- **Claude Code hook** (`.claude/settings.json` → `.claude/hooks/ruff_post_edit.py`): after every Edit/Write of a Python file it formats and auto-fixes that file, then reports any remaining ruff findings back to the agent. Fix those findings before moving on.
+- Agents without hook support must run `uv run ruff format <file>` and `uv run ruff check --fix <file>` themselves after editing Python files.
+
 ## Power BI (PBIP/PBIR)
 
 - Only edit PBIP/PBIR/TMDL files when explicitly asked. Most model and report work is done by the owner in Power BI Desktop.
@@ -77,6 +83,7 @@ Keep the top-level `README.md` portfolio index up to date when a dashboard is ad
 
 ## Validation before finishing
 
+- Run `uv run ruff format .` and `uv run ruff check .`. Ruff enforces PEP 8 (79-character code lines, 72-character docstrings and comments, PEP 8 naming), Google-style docstrings and type hints on all functions; fix findings rather than adding `noqa` comments.
 - Run the scripts you changed with `uv run` when the required environment variables and data are available. If they aren't, say so instead of claiming the script works.
 - Check that no data files, credentials, `.env` or cache files are staged (`git status`).
 - Check that the docs match the code: script names, environment variables and output columns.

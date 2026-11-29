@@ -1,0 +1,21 @@
+# Git pre-commit hooks. Install once with:
+#   uv run pre-commit install
+#
+# Ruff runs through uv from the project environment, so the hook uses
+# the same ruff version and pyproject.toml settings as `uv run ruff`.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-format
+        name: ruff format
+        entry: uv run --no-sync ruff format
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
+
+      - id: ruff-check
+        name: ruff check
+        entry: uv run --no-sync ruff check --fix --exit-non-zero-on-fix
+        language: system
+        types_or: [python, pyi]
+        require_serial: true

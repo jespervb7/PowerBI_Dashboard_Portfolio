@@ -1,0 +1,55 @@
+[project]
+name = "powerbi-dashboard-portfolio"
+version = "0.1.0"
+requires-python = ">=3.15"
+dependencies = [
+    "pandas>=3.1.1",
+    "python-dotenv>=1.2.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14"]
+build-backend = "uv_build"
+
+# Installs src/utils as the importable "utils" package (editable),
+# so dashboard scripts can use `from utils import ...`.
+[tool.uv.build-backend]
+module-name = "utils"
+module-root = "src"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+    "ruff>=0.17.6",
+    "zensical>=0.1.4",
+]
+
+[tool.ruff]
+# PEP 8: code lines at most 79 characters.
+line-length = 79
+src = ["src"]
+
+[tool.ruff.lint]
+# Preview mode enables the full pycodestyle set (E1 indentation,
+# E2 whitespace, E3 blank lines), which ruff still marks as preview.
+preview = true
+select = [
+    "E", "W",   # pycodestyle: PEP 8 layout, whitespace, line length
+    "N",        # pep8-naming: PEP 8 naming conventions
+    "F",        # pyflakes
+    "I",        # import sorting and grouping (PEP 8 import order)
+    "UP",       # pyupgrade
+    "B",        # bugbear
+    "D",        # docstrings (pydocstyle)
+    "ANN",      # type hints on function arguments and return values
+]
+
+[tool.ruff.lint.pycodestyle]
+# PEP 8: docstrings and comments at most 72 characters (W505).
+max-doc-length = 72
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+known-first-party = ["utils"]
