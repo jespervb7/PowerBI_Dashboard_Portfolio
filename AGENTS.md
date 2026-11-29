@@ -1,0 +1,83 @@
+# AGENTS.md
+
+Guidance for AI agents working in this repository.
+
+## What this repo is
+
+A Power BI dashboard portfolio. Each dashboard has:
+
+- **Python data-prep scripts** that pull raw data, clean and structure it, and write combined CSV files.
+- **A Power BI Project (PBIP/PBIR)** that loads those CSVs and holds the semantic model (TMDL) and report definition (PBIR JSON).
+- **Documentation** explaining the dashboard, its data and its metrics.
+
+Data sources include the owner's own Google Sheets, public datasets, anonymized real data and live connections. The combined CSVs are a stopgap: they will later be replaced by a self-hosted database, so keep the load step easy to swap out.
+
+Agents mainly help with **data prep (Python)** and **documentation**. Changes to PBIP/PBIR files should be rare and only made when asked (see below).
+
+## Repository layout
+
+```
+src/
+  utils/                  # Shared, reusable Python code used by several dashboards
+  <dashboard_name>/       # One folder per dashboard
+    scripts/              # Data-prep scripts specific to this dashboard
+    <Name>.pbip           # Power BI Project entry point
+    <Name>.SemanticModel/ # TMDL model
+    <Name>.Report/        # PBIR report definition
+    README.md             # Dashboard documentation
+pyproject.toml            # Python project and dependencies (uv)
+README.md                 # Portfolio overview
+```
+
+- Use `snake_case` for dashboard folder names.
+- If logic is needed by more than one dashboard, move it into `src/utils/` instead of copying it.
+- Don't put code in `src/utils/` that only one dashboard uses.
+
+## Data and secrets: hard rules
+
+- **No data files go into git.** CSV, XLSX, Parquet, JSON data exports, database files and similar are all gitignored. Data lives on the owner's NAS.
+- **File locations come from environment variables**, never from hard-coded absolute paths. Read paths with `os.environ` (fail with a clear error if a variable is missing) and build them with `pathlib`.
+- Document every environment variable a script needs in that dashboard's README, and add it to `.env.example` with a placeholder value. Never commit `.env`.
+- Google Sheets credentials (service-account JSON, OAuth tokens, API keys) are loaded from a path or value in an environment variable. Never commit them, print them, or paste them into docs.
+- Don't put real names, emails, IDs or other personal data in code, docs, tests, or commit messages. Use synthetic examples.
+- Power BI data source paths in the PBIP should use parameters pointing to the NAS location rather than hard-coded local paths.
+
+## Python conventions
+
+- Manage the environment with **uv**: `uv sync` to install, `uv add <pkg>` to add a dependency, `uv run <script>` to run. Don't use bare `pip install` or edit `requirements.txt`.
+- Target the Python version pinned in `pyproject.toml`.
+- Structure each script as: **extract** (read source) → **transform** (clean/reshape) → **load** (write output). Keep the load step in its own function so swapping CSV output for the future database only touches that function.
+- Make scripts idempotent: running them twice produces the same output, overwriting rather than appending duplicates.
+- Use type hints, docstrings on public functions, and `logging` instead of `print` for progress output.
+- Give output columns clear, consistent names (`snake_case`) and explicit dtypes, especially dates and numeric fields, so Power BI infers types correctly.
+- Validate inputs early: check for expected columns, and report duplicates and unexpected nulls rather than silently dropping rows.
+- Prefer pandas (or the library already in use in the repo) over introducing new data frameworks.
+
+## Power BI (PBIP/PBIR)
+
+- Only edit PBIP/PBIR/TMDL files when explicitly asked. Most model and report work is done by the owner in Power BI Desktop.
+- When you do edit them, keep the JSON/TMDL valid and formatted the way Desktop writes it, and change only what was asked.
+- Never commit `.pbi/localSettings.json`, `.pbi/cache.abf`, or other local cache files.
+- If a Python change renames or retypes an output column, flag which Power Query steps, measures or visuals in the PBIP will be affected.
+
+## Documentation
+
+Each dashboard's `README.md` should cover:
+
+1. **Purpose**: the question the dashboard answers and who it is for.
+2. **Data sources**: where the data comes from (Google Sheets, public dataset with link and license, anonymized source, live connection), without exposing private URLs or IDs.
+3. **Pipeline**: which scripts to run, in what order, and which environment variables they need.
+4. **Data model**: main tables, relationships and date-table behaviour.
+5. **Key metrics**: important measures and how they are defined.
+6. **Refresh**: how the data is updated. Be honest. Don't call data "live" if it comes from a static export.
+7. **Known limitations** and assumptions.
+8. **Screenshots**, only if they contain no private or personal data.
+
+Keep the top-level `README.md` portfolio index up to date when a dashboard is added or renamed.
+
+## Validation before finishing
+
+- Run the scripts you changed with `uv run` when the required environment variables and data are available. If they aren't, say so instead of claiming the script works.
+- Check that no data files, credentials, `.env` or cache files are staged (`git status`).
+- Check that the docs match the code: script names, environment variables and output columns.
+- Keep the diff focused. Don't reformat or touch unrelated files.

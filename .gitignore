@@ -1,0 +1,77 @@
+# ---------------------------------------------------------------
+# Data files: all data lives on the NAS, never in git
+# ---------------------------------------------------------------
+*.csv
+*.tsv
+*.xlsx
+*.xlsm
+*.xls
+*.parquet
+*.feather
+*.avro
+*.orc
+*.db
+*.sqlite
+*.sqlite3
+*.duckdb
+*.pickle
+*.pkl
+*.h5
+*.hdf5
+*.zip
+*.gz
+data/
+raw/
+output/
+exports/
+
+# JSON data exports (keep PBIP/PBIR JSON and config files tracked)
+*.data.json
+*.export.json
+
+# ---------------------------------------------------------------
+# Secrets and credentials
+# ---------------------------------------------------------------
+.env
+.env.*
+!.env.example
+credentials*.json
+service_account*.json
+*service-account*.json
+token*.json
+client_secret*.json
+*.pem
+*.key
+
+# ---------------------------------------------------------------
+# Power BI local and cache files
+# ---------------------------------------------------------------
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix.bak
+*.abf
+
+# ---------------------------------------------------------------
+# Python / uv
+# ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# ---------------------------------------------------------------
+# Editor and OS files
+# ---------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*~
+Thumbs.db
+Desktop.ini
+.DS_Store
