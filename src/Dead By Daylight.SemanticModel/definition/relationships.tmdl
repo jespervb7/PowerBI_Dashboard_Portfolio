@@ -1,0 +1,14 @@
+relationship 45b41391-ce32-412d-9361-15d14551ceb9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: games.date_game_played
+	toColumn: LocalDateTable_610d586d-25b4-40a1-9bec-d9f50283c0f5.Date
+
+relationship 317b5989-62df-4945-bfb9-6e5cc807a26b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: killers.created_at
+	toColumn: LocalDateTable_7930178f-b7b8-4899-b656-ed8f05a3ffcf.Date
+
+relationship AutoDetected_a729a37d-d9a9-4771-a52b-910c7c137ab9
+	fromColumn: items.item_type_id
+	toColumn: item_type.item_type_id
+

@@ -1,0 +1,40 @@
+table maps
+	lineageTag: fe6dd96b-d48c-4036-8223-f49c1a8cbc71
+
+	column map_id
+		dataType: string
+		lineageTag: 9d60fb51-d175-44bd-bd0f-ddb1c465dc76
+		summarizeBy: none
+		sourceColumn: map_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column map_ingame_name
+		dataType: string
+		lineageTag: b38a201a-6b98-4387-8e9d-54ad993d638b
+		summarizeBy: none
+		sourceColumn: map_ingame_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column map_realm
+		dataType: string
+		lineageTag: defef7c1-0a18-47c3-9dbe-b17ff1448b9b
+		summarizeBy: none
+		sourceColumn: map_realm
+
+		annotation SummarizationSetBy = Automatic
+
+	partition maps = m
+		mode: import
+		source =
+				let
+				  Source = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/1F4i1LoJVP8sCAxWBG-yeh64kvbeuu2XD-2Y34XvounA/edit"),
+				  #"Navigation 1" = Source{[name = "maps", ItemKind = "Table"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"map_id", type text}, {"map_ingame_name", type text}, {"map_realm", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

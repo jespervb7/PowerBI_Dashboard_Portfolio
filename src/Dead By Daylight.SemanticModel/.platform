@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Dead By Daylight"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4125c3a7-c50e-badc-432d-5a7e98a48b2c"
+  }
+}
