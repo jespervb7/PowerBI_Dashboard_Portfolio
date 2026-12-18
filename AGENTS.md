@@ -66,6 +66,24 @@ README.md                 # Portfolio overview
 - Never commit `.pbi/localSettings.json`, `.pbi/cache.abf`, or other local cache files.
 - If a Python change renames or retypes an output column, flag which Power Query steps, measures or visuals in the PBIP will be affected.
 
+### When editing `.tmdl` files
+
+These rules apply to every `*.tmdl` file, i.e. everything under `src/<dashboard_name>/<Name>.SemanticModel/definition/`.
+
+- Only edit TMDL when explicitly asked, and change only the objects you were asked to change. Don't reorder, rename or reformat other objects.
+- Indent with tabs, exactly as Power BI Desktop writes TMDL. Never mix in spaces.
+- Never change or invent `lineageTag` values. Leave them off new objects; Desktop assigns them on the next save.
+- Quote object names that contain spaces or special characters with single quotes (`'Sales Amount'`).
+- Write descriptions as `///` comments directly above the object, not as separate properties.
+- Give new columns an explicit `dataType` and new measures a `formatString`. Set `summarizeBy: none` on keys, IDs and other non-additive numeric columns.
+- A column's `sourceColumn` must match the CSV/Python output column name exactly. If a Python change renames an output column, update or flag the matching `sourceColumn` and the table's Power Query (`partition`) step together.
+- Data source paths in `expressions.tmdl` and partitions must use the NAS parameters, never hard-coded local paths.
+- You can't validate TMDL by loading it. After editing, tell the owner to open the project in Power BI Desktop to confirm it loads.
+
+### Tool-specific scoped instruction files
+
+This `AGENTS.md` is the single source of truth. `.claude/rules/tmdl.md` (Claude Code) and `.github/instructions/tmdl.instructions.md` (GitHub Copilot) only scope the section above to `**/*.tmdl` and point back here. Change the rules here, not in those files.
+
 ## Documentation
 
 Each dashboard's `README.md` should cover:
