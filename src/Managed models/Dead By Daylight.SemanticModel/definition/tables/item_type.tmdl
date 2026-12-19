@@ -1,0 +1,33 @@
+table item_type
+	lineageTag: d859d45d-d437-4e52-9fe0-165310c849f8
+
+	column item_type_id
+		dataType: string
+		lineageTag: b9bbd502-03e6-4628-9efa-79fe5fc0b428
+		summarizeBy: none
+		sourceColumn: item_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_name
+		dataType: string
+		lineageTag: eb4f17e0-626b-466c-8358-edd209e830de
+		summarizeBy: none
+		sourceColumn: item_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition item_type = m
+		mode: import
+		source =
+				let
+				  Source = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/1F4i1LoJVP8sCAxWBG-yeh64kvbeuu2XD-2Y34XvounA/edit?gid=0#gid=0"),
+				  #"Navigation 1" = Source{[name = "item_type", ItemKind = "Table"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"item_type_id", type text}, {"item_name", type text}}, "en-US"),
+				  #"Choose columns" = Table.SelectColumns(#"Changed column type", {"item_type_id", "item_name"})
+				in
+				  #"Choose columns"
+
+	annotation PBI_ResultType = Table
+

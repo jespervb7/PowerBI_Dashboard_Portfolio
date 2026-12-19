@@ -1,0 +1,41 @@
+table addons
+	lineageTag: e5c3c7e6-8a1e-4510-92c6-81e80f8cb579
+
+	column addon_id
+		dataType: string
+		lineageTag: c7bc8c78-4785-4376-9e5b-864fe6e8fbb9
+		summarizeBy: none
+		sourceColumn: addon_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_type_id
+		dataType: string
+		lineageTag: d5e4f5f4-f53c-4a35-a743-4fb1a9068d9b
+		summarizeBy: none
+		sourceColumn: item_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column addon_ingame_name
+		dataType: string
+		lineageTag: 6517a527-026c-480f-a379-8f65b2a1184b
+		summarizeBy: none
+		sourceColumn: addon_ingame_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition addons = m
+		mode: import
+		source =
+				let
+				  Source = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/1F4i1LoJVP8sCAxWBG-yeh64kvbeuu2XD-2Y34XvounA/edit?gid=0#gid=0"),
+				  #"Navigation 1" = Source{[name = "addons", ItemKind = "Table"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"addon_id", type text}, {"item_type_id", type text}, {"addon_ingame_name", type text}}, "en-US"),
+				  #"Choose columns" = Table.SelectColumns(#"Changed column type", {"addon_id", "item_type_id", "addon_ingame_name"})
+				in
+				  #"Choose columns"
+
+	annotation PBI_ResultType = Table
+
