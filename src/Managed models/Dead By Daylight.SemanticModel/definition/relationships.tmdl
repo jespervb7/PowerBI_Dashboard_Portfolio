@@ -1,0 +1,4 @@
+relationship AutoDetected_e7201f75-22d8-40e8-ab32-bc29592c2fe5
+	fromColumn: items.item_type_id
+	toColumn: item_type.item_type_id
+

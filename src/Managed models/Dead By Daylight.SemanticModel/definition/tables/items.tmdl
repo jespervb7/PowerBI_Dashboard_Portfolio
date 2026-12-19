@@ -1,0 +1,41 @@
+table items
+	lineageTag: 9573d00f-6e09-4a98-a2e6-4fd21515318b
+
+	column item_id
+		dataType: string
+		lineageTag: 69e07352-1c09-4dc8-9c62-f14fc74e24a6
+		summarizeBy: none
+		sourceColumn: item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_type_id
+		dataType: string
+		lineageTag: a86b21d9-1628-4c4b-8b3e-40b73e55ff1d
+		summarizeBy: none
+		sourceColumn: item_type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_ingame_name
+		dataType: string
+		lineageTag: 68a05134-c4f1-475e-a1ca-1bb7e6de3ce6
+		summarizeBy: none
+		sourceColumn: item_ingame_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition items = m
+		mode: import
+		source =
+				let
+				  Source = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/1F4i1LoJVP8sCAxWBG-yeh64kvbeuu2XD-2Y34XvounA/edit?gid=0#gid=0"),
+				  #"Navigation 1" = Source{[name = "items", ItemKind = "Table"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"item_id", type text}, {"item_type_id", type text}, {"item_ingame_name", type text}}, "en-US"),
+				  #"Choose columns" = Table.SelectColumns(#"Changed column type", {"item_id", "item_type_id", "item_ingame_name"})
+				in
+				  #"Choose columns"
+
+	annotation PBI_ResultType = Table
+
