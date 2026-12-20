@@ -1,0 +1,51 @@
+table 'Bridge Addon'
+	lineageTag: 422485ba-2fc1-4e34-9fbc-eb45dcc9d003
+
+	column 'Addon Id'
+		dataType: string
+		isHidden
+		lineageTag: cb48a35f-7fdb-4a7a-b10c-00a802ac5954
+		summarizeBy: none
+		sourceColumn: addon_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Addon Key'
+		dataType: string
+		isHidden
+		lineageTag: 63acc248-fffa-4798-bceb-1baf55d4f95a
+		summarizeBy: none
+		sourceColumn: addon_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition bridge_addon = m
+		mode: import
+		queryGroup: 'Model tables\Bridge'
+		source =
+				let
+				  Source = games_stage,
+				  #"Choose columns" = Table.SelectColumns(Source, {"addon_id"}),
+				  #"Removed blanks" = Table.SelectRows(#"Choose columns", each [addon_id] <> null and [addon_id] <> ""),
+				  #"Removed duplicates" = Table.Distinct(#"Removed blanks", {"addon_id"}),
+				  #"Duplicated column" = Table.DuplicateColumn(#"Removed duplicates", "addon_id", "addon_key"),
+				  #"Split to list" = Table.TransformColumns(
+				    #"Duplicated column",
+				    {{"addon_key", each List.Transform(Text.Split(_, ","), Text.Trim), type list}}
+				  ),
+				  #"Expanded to rows" = Table.ExpandListColumn(#"Split to list", "addon_key"),
+				  #"Changed column type" = Table.TransformColumnTypes(
+				    #"Expanded to rows",
+				    {{"addon_id", type text}, {"addon_key", type text}},
+				    "en-US"
+				  ),
+				  #"Removed duplicate pairs" = Table.Distinct(#"Changed column type")
+				in
+				  #"Removed duplicate pairs"
+
+	annotation PBI_ResultType = Table
+

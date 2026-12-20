@@ -1,7 +1,7 @@
 table Map
 	lineageTag: 2d353d6e-3ab6-4a2b-b52c-351fb41f848e
 
-	column map_id
+	column 'Map Id'
 		dataType: string
 		lineageTag: b6f456f6-14db-4ce3-b9ae-d66368ed7642
 		summarizeBy: none
@@ -9,7 +9,7 @@ table Map
 
 		annotation SummarizationSetBy = Automatic
 
-	column map_ingame_name
+	column 'Map Ingame Name'
 		dataType: string
 		lineageTag: 34026fa1-671a-4566-b8dc-319c24933755
 		summarizeBy: none
@@ -17,7 +17,7 @@ table Map
 
 		annotation SummarizationSetBy = Automatic
 
-	column map_realm
+	column 'Map Realm'
 		dataType: string
 		lineageTag: 0a02235f-f7ac-4e32-9643-4a4f947018b9
 		summarizeBy: none

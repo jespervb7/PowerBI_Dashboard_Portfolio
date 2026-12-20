@@ -25,14 +25,27 @@ queryGroup 'Model tables\Dimensions'
 
 	annotation PBI_QueryGroupOrder = 1
 
+/// Containts bridge tables loaded into the model
+queryGroup 'Model tables\Bridge'
+
+	annotation PBI_QueryGroupOrder = 2
+
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["games_stage","survivors","items","item_type","killers","maps","addons","SheetUrl","Games","Map"]
+annotation PBI_QueryOrder = ["games_stage","survivors","items","item_type","killers","maps","addons","SheetUrl","Games","Item Addon","Map","Survivor","Killer","Item","Bridge Addon","Date"]
 
 annotation PBI_ProTooling = ["DevMode","WebModelingEdit","TMDLView_Desktop"]
 
+annotation __TEdtr = 1
+
 ref table Games
 ref table Map
+ref table 'Item Addon'
+ref table Survivor
+ref table Killer
+ref table Item
+ref table 'Bridge Addon'
+ref table Date
 
 ref cultureInfo en-US
 

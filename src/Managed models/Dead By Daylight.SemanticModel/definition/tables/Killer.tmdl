@@ -1,0 +1,55 @@
+table Killer
+	lineageTag: 5a17142e-8bc1-4987-9a0a-7d10ab2dd8e7
+
+	column 'Killer Id'
+		dataType: string
+		lineageTag: 81993e1c-579c-4c2e-8d38-f7170905c0a7
+		summarizeBy: none
+		sourceColumn: killer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Killer Ingame Name'
+		dataType: string
+		lineageTag: d77851e2-b4cf-4e39-843f-8e9043120b84
+		summarizeBy: none
+		sourceColumn: killer_ingame_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Killer Image'
+		dataType: string
+		lineageTag: b2108db6-a2cd-4a24-a1c3-c14634732a77
+		summarizeBy: none
+		sourceColumn: killer_image
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created At'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5b545d13-2321-4a1a-8d54-8aa7b26258a3
+		summarizeBy: none
+		sourceColumn: created_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By'
+		dataType: string
+		lineageTag: e2b9038a-1296-414f-b696-eeafc44f9fc7
+		summarizeBy: none
+		sourceColumn: created_by
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Killer = m
+		mode: import
+		queryGroup: 'Model tables\Dimensions'
+		source =
+				let
+				  Source = killers
+				in
+				  Source
+
+	annotation PBI_ResultType = Table
+

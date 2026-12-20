@@ -1,0 +1,30 @@
+table Survivor
+	lineageTag: 8636d6e8-cf11-4b8d-9b21-aadb0170bd89
+
+	column 'Survivor Id'
+		dataType: string
+		lineageTag: b3d18bed-f430-49d1-b6b5-2172c0a5ffca
+		summarizeBy: none
+		sourceColumn: survivor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Survivor Ingame Name'
+		dataType: string
+		lineageTag: 345c7ebe-6fb5-4b88-8bed-9d06d7640e12
+		summarizeBy: none
+		sourceColumn: survivor_ingame_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Survivor = m
+		mode: import
+		queryGroup: 'Model tables\Dimensions'
+		source =
+				let
+				  Source = survivors
+				in
+				  Source
+
+	annotation PBI_ResultType = Table
+

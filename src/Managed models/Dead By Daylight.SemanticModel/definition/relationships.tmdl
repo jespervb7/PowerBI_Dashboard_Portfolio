@@ -1,0 +1,30 @@
+relationship 3285088a-aa80-faed-935d-5e13fe5c723a
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'Bridge Addon'.'Addon Id'
+	toColumn: Games.'Addon Id'
+
+relationship f13074ca-38ab-1705-145b-cfc5b9d2f786
+	fromColumn: 'Bridge Addon'.'Addon Key'
+	toColumn: 'Item Addon'.'Addon Key'
+
+relationship 2b3a98e6-a1ba-ca13-877d-b0f45e8ca81b
+	fromColumn: Games.'Item Id'
+	toColumn: Item.'Item Id'
+
+relationship 1738f393-9099-2a08-0e55-cfa0c3448eb4
+	fromColumn: Games.'Killer Id'
+	toColumn: Killer.'Killer Id'
+
+relationship c3e20a29-0021-e1f0-4a36-12029af15547
+	fromColumn: Games.'Survivor Id'
+	toColumn: Survivor.'Survivor Id'
+
+relationship db2bf1be-6a46-4de2-4f3d-d902dda11e61
+	fromColumn: Games.'Map Id'
+	toColumn: Map.'Map Id'
+
+relationship 6dcfd18a-9d74-82e2-75c5-11d082b4f2c1
+	fromColumn: Games.'Date Game Played'
+	toColumn: Date.'Date ID'
+
