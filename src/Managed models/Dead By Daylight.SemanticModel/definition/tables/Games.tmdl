@@ -110,7 +110,7 @@ table Games
 		dataType: int64
 		formatString: 0
 		lineageTag: 329c9524-52f4-4b47-8bae-96d0c75540b2
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: personal_hook_stages
 
 		annotation SummarizationSetBy = Automatic
@@ -119,7 +119,7 @@ table Games
 		dataType: int64
 		formatString: 0
 		lineageTag: 181922d6-f680-411a-a6e9-d285677327c8
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: team_hook_stages
 
 		annotation SummarizationSetBy = Automatic
@@ -128,7 +128,7 @@ table Games
 		dataType: int64
 		formatString: 0
 		lineageTag: 2c0d09d7-8ee9-473b-bce9-2daf16dd78f8
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: fresh_hooks
 
 		annotation SummarizationSetBy = Automatic
@@ -137,7 +137,7 @@ table Games
 		dataType: int64
 		formatString: 0
 		lineageTag: 68888604-e749-41ef-81dd-143764f3d11d
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: amount_of_survivors_escaped
 
 		annotation SummarizationSetBy = Automatic
@@ -146,7 +146,7 @@ table Games
 		dataType: int64
 		formatString: 0
 		lineageTag: 9d14dedd-4e8a-45c2-a223-d88c0ccb2dd5
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: generators_completed
 
 		annotation SummarizationSetBy = Automatic
@@ -155,7 +155,7 @@ table Games
 		dataType: int64
 		formatString: 0
 		lineageTag: 90535c06-2128-42f8-a838-396ecdca2960
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: blood_points
 
 		annotation SummarizationSetBy = Automatic

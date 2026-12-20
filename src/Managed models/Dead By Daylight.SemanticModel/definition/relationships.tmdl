@@ -1,9 +1,3 @@
-relationship 3285088a-aa80-faed-935d-5e13fe5c723a
-	crossFilteringBehavior: bothDirections
-	toCardinality: many
-	fromColumn: 'Bridge Addon'.'Addon Id'
-	toColumn: Games.'Addon Id'
-
 relationship f13074ca-38ab-1705-145b-cfc5b9d2f786
 	fromColumn: 'Bridge Addon'.'Addon Key'
 	toColumn: 'Item Addon'.'Addon Key'
@@ -27,4 +21,11 @@ relationship db2bf1be-6a46-4de2-4f3d-d902dda11e61
 relationship 6dcfd18a-9d74-82e2-75c5-11d082b4f2c1
 	fromColumn: Games.'Date Game Played'
 	toColumn: Date.'Date ID'
+
+relationship ac4a6c63-cfd2-1173-391b-fba2a476480e
+	toCardinality: many
+	fromColumn: Games.'Addon Id'
+	toColumn: 'Bridge Addon'.'Addon Id'
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["CHECK_IF_BI-DIRECTIONAL_AND_MANY-TO-MANY_RELATIONSHIPS_ARE_VALID"]}
 

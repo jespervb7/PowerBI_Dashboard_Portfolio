@@ -28,31 +28,15 @@ table Killer
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Created At'
-		dataType: dateTime
-		formatString: General Date
-		lineageTag: 5b545d13-2321-4a1a-8d54-8aa7b26258a3
-		summarizeBy: none
-		sourceColumn: created_at
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Created By'
-		dataType: string
-		lineageTag: e2b9038a-1296-414f-b696-eeafc44f9fc7
-		summarizeBy: none
-		sourceColumn: created_by
-
-		annotation SummarizationSetBy = Automatic
-
 	partition Killer = m
 		mode: import
 		queryGroup: 'Model tables\Dimensions'
 		source =
 				let
-				  Source = killers
+				  Source = killers,
+				  #"Choose columns" = Table.SelectColumns(Source, {"killer_id", "killer_ingame_name", "killer_image"})
 				in
-				  Source
+				  #"Choose columns"
 
 	annotation PBI_ResultType = Table
 

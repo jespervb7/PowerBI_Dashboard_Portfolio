@@ -1,0 +1,25 @@
+table _Measures
+	lineageTag: 6f1b0c52-3a7e-4c1d-9b34-2d8a5e7f1a01
+
+	measure '# Games' = COUNTROWS(Games)
+		formatString: 0
+		lineageTag: 2008c1aa-a5fe-4c31-93f5-3549203657ad
+
+	column Dummy
+		dataType: string
+		lineageTag: 70cd124c-d301-4d53-9d73-4ed000002461
+		summarizeBy: none
+		sourceColumn: Dummy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+					Source = #table({"Dummy"}, {})
+				in
+					Source
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}
+

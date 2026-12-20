@@ -53,3 +53,5 @@ table 'Bridge Addon'
 
 	annotation PBI_ResultType = Table
 
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["SNOWFLAKE_SCHEMA_ARCHITECTURE"]}
+
