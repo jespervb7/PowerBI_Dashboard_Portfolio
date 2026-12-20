@@ -3,6 +3,9 @@ table Map
 
 	column 'Map Id'
 		dataType: string
+		isHidden
+		isKey
+		isAvailableInMdx: false
 		lineageTag: b6f456f6-14db-4ce3-b9ae-d66368ed7642
 		summarizeBy: none
 		sourceColumn: map_id

@@ -3,6 +3,9 @@ table Killer
 
 	column 'Killer Id'
 		dataType: string
+		isHidden
+		isKey
+		isAvailableInMdx: false
 		lineageTag: 81993e1c-579c-4c2e-8d38-f7170905c0a7
 		summarizeBy: none
 		sourceColumn: killer_id

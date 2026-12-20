@@ -4,6 +4,7 @@ table 'Bridge Addon'
 	column 'Addon Id'
 		dataType: string
 		isHidden
+		isAvailableInMdx: false
 		lineageTag: cb48a35f-7fdb-4a7a-b10c-00a802ac5954
 		summarizeBy: none
 		sourceColumn: addon_id
@@ -15,6 +16,7 @@ table 'Bridge Addon'
 	column 'Addon Key'
 		dataType: string
 		isHidden
+		isAvailableInMdx: false
 		lineageTag: 63acc248-fffa-4798-bceb-1baf55d4f95a
 		summarizeBy: none
 		sourceColumn: addon_key
@@ -23,7 +25,7 @@ table 'Bridge Addon'
 
 		annotation SummarizationSetBy = Automatic
 
-	partition bridge_addon = m
+	partition 'Bridge Addon' = m
 		mode: import
 		queryGroup: 'Model tables\Bridge'
 		source =
@@ -46,6 +48,8 @@ table 'Bridge Addon'
 				  #"Removed duplicate pairs" = Table.Distinct(#"Changed column type")
 				in
 				  #"Removed duplicate pairs"
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["MINIMIZE_POWER_QUERY_TRANSFORMATIONS"]}
 
 	annotation PBI_ResultType = Table
 

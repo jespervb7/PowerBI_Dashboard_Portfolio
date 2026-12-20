@@ -3,6 +3,8 @@ table Games
 
 	column 'Survivor Id'
 		dataType: string
+		isHidden
+		isAvailableInMdx: false
 		lineageTag: 38b21c19-c641-4c34-807d-83f579a03465
 		summarizeBy: none
 		sourceColumn: survivor_id
@@ -11,6 +13,8 @@ table Games
 
 	column 'Map Id'
 		dataType: string
+		isHidden
+		isAvailableInMdx: false
 		lineageTag: 9fcd193e-b5f2-4cb7-936a-b5463d84cecc
 		summarizeBy: none
 		sourceColumn: map_id
@@ -19,6 +23,8 @@ table Games
 
 	column 'Killer Id'
 		dataType: string
+		isHidden
+		isAvailableInMdx: false
 		lineageTag: 5f8dc2ee-e781-48f6-988d-9c7f526e56ab
 		summarizeBy: none
 		sourceColumn: killer_id
@@ -27,6 +33,8 @@ table Games
 
 	column 'Item Id'
 		dataType: string
+		isHidden
+		isAvailableInMdx: false
 		lineageTag: f1617f38-f352-4759-bf9f-a7bec9ff0a0d
 		summarizeBy: none
 		sourceColumn: item_id
@@ -35,6 +43,8 @@ table Games
 
 	column 'Addon Id'
 		dataType: string
+		isHidden
+		isAvailableInMdx: false
 		lineageTag: eee11e7a-23e7-4837-bf22-44d74ef832ba
 		summarizeBy: none
 		sourceColumn: addon_id
@@ -43,7 +53,9 @@ table Games
 
 	column 'Date Game Played'
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
+		isAvailableInMdx: false
 		lineageTag: 24306090-b1fc-4a6b-912f-9069071ff82b
 		summarizeBy: none
 		sourceColumn: date_game_played
@@ -98,7 +110,7 @@ table Games
 		dataType: int64
 		formatString: 0
 		lineageTag: 329c9524-52f4-4b47-8bae-96d0c75540b2
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: personal_hook_stages
 
 		annotation SummarizationSetBy = Automatic
@@ -107,7 +119,7 @@ table Games
 		dataType: int64
 		formatString: 0
 		lineageTag: 181922d6-f680-411a-a6e9-d285677327c8
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: team_hook_stages
 
 		annotation SummarizationSetBy = Automatic
@@ -116,7 +128,7 @@ table Games
 		dataType: int64
 		formatString: 0
 		lineageTag: 2c0d09d7-8ee9-473b-bce9-2daf16dd78f8
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: fresh_hooks
 
 		annotation SummarizationSetBy = Automatic
@@ -125,7 +137,7 @@ table Games
 		dataType: int64
 		formatString: 0
 		lineageTag: 68888604-e749-41ef-81dd-143764f3d11d
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: amount_of_survivors_escaped
 
 		annotation SummarizationSetBy = Automatic
@@ -134,7 +146,7 @@ table Games
 		dataType: int64
 		formatString: 0
 		lineageTag: 9d14dedd-4e8a-45c2-a223-d88c0ccb2dd5
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: generators_completed
 
 		annotation SummarizationSetBy = Automatic
@@ -143,7 +155,7 @@ table Games
 		dataType: int64
 		formatString: 0
 		lineageTag: 90535c06-2128-42f8-a838-396ecdca2960
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: blood_points
 
 		annotation SummarizationSetBy = Automatic

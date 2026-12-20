@@ -3,6 +3,9 @@ table 'Item Addon'
 
 	column 'Addon Key'
 		dataType: string
+		isHidden
+		isKey
+		isAvailableInMdx: false
 		lineageTag: be71120b-0c15-408e-add4-ca835d84d607
 		summarizeBy: none
 		sourceColumn: addon_key

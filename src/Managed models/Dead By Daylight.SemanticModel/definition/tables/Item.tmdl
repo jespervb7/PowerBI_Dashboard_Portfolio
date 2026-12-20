@@ -3,6 +3,9 @@ table Item
 
 	column 'Item Id'
 		dataType: string
+		isHidden
+		isKey
+		isAvailableInMdx: false
 		lineageTag: cbeb926e-d25d-458c-bd69-d80e24074dca
 		summarizeBy: none
 		sourceColumn: item_id
@@ -38,6 +41,8 @@ table Item
 				  #"Choose columns" = Table.SelectColumns(#"Expanded item_type", {"item_id", "item_ingame_name", "item_name"})
 				in
 				  #"Choose columns"
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["MINIMIZE_POWER_QUERY_TRANSFORMATIONS"]}
 
 	annotation PBI_ResultType = Table
 

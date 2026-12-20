@@ -3,6 +3,9 @@ table Survivor
 
 	column 'Survivor Id'
 		dataType: string
+		isHidden
+		isKey
+		isAvailableInMdx: false
 		lineageTag: b3d18bed-f430-49d1-b6b5-2172c0a5ffca
 		summarizeBy: none
 		sourceColumn: survivor_id
