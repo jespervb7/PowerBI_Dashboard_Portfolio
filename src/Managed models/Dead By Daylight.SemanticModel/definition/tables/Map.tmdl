@@ -1,0 +1,38 @@
+table Map
+	lineageTag: 2d353d6e-3ab6-4a2b-b52c-351fb41f848e
+
+	column map_id
+		dataType: string
+		lineageTag: b6f456f6-14db-4ce3-b9ae-d66368ed7642
+		summarizeBy: none
+		sourceColumn: map_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column map_ingame_name
+		dataType: string
+		lineageTag: 34026fa1-671a-4566-b8dc-319c24933755
+		summarizeBy: none
+		sourceColumn: map_ingame_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column map_realm
+		dataType: string
+		lineageTag: 0a02235f-f7ac-4e32-9643-4a4f947018b9
+		summarizeBy: none
+		sourceColumn: map_realm
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Map = m
+		mode: import
+		queryGroup: 'Model tables\Dimensions'
+		source =
+				let
+				  Source = maps
+				in
+				  Source
+
+	annotation PBI_ResultType = Table
+

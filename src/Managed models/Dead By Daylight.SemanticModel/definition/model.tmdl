@@ -7,19 +7,32 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
+queryGroup Staging
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Model tables'
+
+	annotation PBI_QueryGroupOrder = 1
+
+/// This folder holds all the fact tables loaded in the model
+queryGroup 'Model tables\Facts'
+
+	annotation PBI_QueryGroupOrder = 0
+
+/// This folder holds all the dimension tables
+queryGroup 'Model tables\Dimensions'
+
+	annotation PBI_QueryGroupOrder = 1
+
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["games","survivors","items","item_type","killers","maps","addons"]
+annotation PBI_QueryOrder = ["games_stage","survivors","items","item_type","killers","maps","addons","SheetUrl","Games","Map"]
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","WebModelingEdit","TMDLView_Desktop"]
 
-ref table games
-ref table survivors
-ref table items
-ref table item_type
-ref table killers
-ref table maps
-ref table addons
+ref table Games
+ref table Map
 
 ref cultureInfo en-US
 

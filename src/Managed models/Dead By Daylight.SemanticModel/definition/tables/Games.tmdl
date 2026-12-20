@@ -1,17 +1,9 @@
-table games
-	lineageTag: 999102c5-f48b-422d-865a-b65b07ef9feb
-
-	column game_id
-		dataType: string
-		lineageTag: dbf74e8e-a9e1-481a-a4d0-8b0421c21df7
-		summarizeBy: none
-		sourceColumn: game_id
-
-		annotation SummarizationSetBy = Automatic
+table Games
+	lineageTag: af20358e-fb5e-4548-a944-6da92ab10fa4
 
 	column survivor_id
 		dataType: string
-		lineageTag: 48b18a75-5430-40df-87e5-5a1e69ca965e
+		lineageTag: 38b21c19-c641-4c34-807d-83f579a03465
 		summarizeBy: none
 		sourceColumn: survivor_id
 
@@ -19,7 +11,7 @@ table games
 
 	column map_id
 		dataType: string
-		lineageTag: 2dd557c5-6ec8-49a2-b9f1-82224cb6f4b3
+		lineageTag: 9fcd193e-b5f2-4cb7-936a-b5463d84cecc
 		summarizeBy: none
 		sourceColumn: map_id
 
@@ -27,7 +19,7 @@ table games
 
 	column killer_id
 		dataType: string
-		lineageTag: 1e75a43a-f9fc-4d5c-9ba7-3f67bc87e2b0
+		lineageTag: 5f8dc2ee-e781-48f6-988d-9c7f526e56ab
 		summarizeBy: none
 		sourceColumn: killer_id
 
@@ -35,7 +27,7 @@ table games
 
 	column item_id
 		dataType: string
-		lineageTag: 279b103a-93fa-46b2-89e6-f14440a1a9c5
+		lineageTag: f1617f38-f352-4759-bf9f-a7bec9ff0a0d
 		summarizeBy: none
 		sourceColumn: item_id
 
@@ -43,7 +35,7 @@ table games
 
 	column addon_id
 		dataType: string
-		lineageTag: 0b1c640b-7ea5-451e-afb3-4fc2858b27d5
+		lineageTag: eee11e7a-23e7-4837-bf22-44d74ef832ba
 		summarizeBy: none
 		sourceColumn: addon_id
 
@@ -52,7 +44,7 @@ table games
 	column date_game_played
 		dataType: dateTime
 		formatString: Long Date
-		lineageTag: 5f0de017-b4b4-408a-a5f5-ba42ea22a423
+		lineageTag: 24306090-b1fc-4a6b-912f-9069071ff82b
 		summarizeBy: none
 		sourceColumn: date_game_played
 
@@ -63,7 +55,7 @@ table games
 	column time_game_started
 		dataType: dateTime
 		formatString: Long Time
-		lineageTag: ef8c14e3-2f13-452c-8216-a1c2e87cf3c0
+		lineageTag: 84c49120-fbfa-42ee-a9e2-bb207408c766
 		summarizeBy: none
 		sourceColumn: time_game_started
 
@@ -74,7 +66,7 @@ table games
 	column time_game_ended
 		dataType: dateTime
 		formatString: Long Time
-		lineageTag: 766d8cdf-3cd2-43e0-8133-4a592db8160f
+		lineageTag: 14316f07-9833-47f4-889b-805f7c9526e0
 		summarizeBy: none
 		sourceColumn: time_game_ended
 
@@ -85,7 +77,7 @@ table games
 	column time_of_death
 		dataType: dateTime
 		formatString: Long Time
-		lineageTag: de6f16af-ecb1-4e4f-83be-95b8cbacf1e9
+		lineageTag: 52ac3c32-c010-4c60-9c3e-85290b5ef2a9
 		summarizeBy: none
 		sourceColumn: time_of_death
 
@@ -96,7 +88,7 @@ table games
 	column escaped_through_hatch
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
-		lineageTag: 06159dc0-2cd8-45e1-8055-2f26372120b3
+		lineageTag: e8149be7-6e9c-4486-b488-0e85fee77d7f
 		summarizeBy: none
 		sourceColumn: escaped_through_hatch
 
@@ -105,7 +97,7 @@ table games
 	column personal_hook_stages
 		dataType: int64
 		formatString: 0
-		lineageTag: cdec9995-a092-465b-80ae-e56b30781215
+		lineageTag: 329c9524-52f4-4b47-8bae-96d0c75540b2
 		summarizeBy: sum
 		sourceColumn: personal_hook_stages
 
@@ -114,7 +106,7 @@ table games
 	column team_hook_stages
 		dataType: int64
 		formatString: 0
-		lineageTag: e1c2cc67-2613-4364-8723-57c21cc674bb
+		lineageTag: 181922d6-f680-411a-a6e9-d285677327c8
 		summarizeBy: sum
 		sourceColumn: team_hook_stages
 
@@ -123,7 +115,7 @@ table games
 	column fresh_hooks
 		dataType: int64
 		formatString: 0
-		lineageTag: b71491a2-1898-4ee3-86c3-fcc41981ebcf
+		lineageTag: 2c0d09d7-8ee9-473b-bce9-2daf16dd78f8
 		summarizeBy: sum
 		sourceColumn: fresh_hooks
 
@@ -132,7 +124,7 @@ table games
 	column amount_of_survivors_escaped
 		dataType: int64
 		formatString: 0
-		lineageTag: 966524dd-9451-4ac8-92b5-cfd9136d0854
+		lineageTag: 68888604-e749-41ef-81dd-143764f3d11d
 		summarizeBy: sum
 		sourceColumn: amount_of_survivors_escaped
 
@@ -141,7 +133,7 @@ table games
 	column generators_completed
 		dataType: int64
 		formatString: 0
-		lineageTag: d4ca7aee-b61c-4009-bd4b-a0a61db17d9d
+		lineageTag: 9d14dedd-4e8a-45c2-a223-d88c0ccb2dd5
 		summarizeBy: sum
 		sourceColumn: generators_completed
 
@@ -150,7 +142,7 @@ table games
 	column blood_points
 		dataType: int64
 		formatString: 0
-		lineageTag: 398af0f6-21bb-41cf-98a9-8c34de925715
+		lineageTag: 90535c06-2128-42f8-a838-396ecdca2960
 		summarizeBy: sum
 		sourceColumn: blood_points
 
@@ -159,7 +151,7 @@ table games
 	column did_killer_quit
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
-		lineageTag: a551f27d-2ce1-4f1e-b059-e9e90a41e628
+		lineageTag: de851fa4-2084-41f4-9122-9d11e401f86c
 		summarizeBy: none
 		sourceColumn: did_killer_quit
 
@@ -168,7 +160,7 @@ table games
 	column was_killer_farming
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
-		lineageTag: e7c98455-6a4a-4a12-a9a6-3125e04fb3a5
+		lineageTag: 52e86d6d-85b4-4bc6-a584-a9435729be12
 		summarizeBy: none
 		sourceColumn: was_killer_farming
 
@@ -177,7 +169,7 @@ table games
 	column did_game_have_cheater
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
-		lineageTag: 4281585b-23a3-44de-8c1d-f8a4fecf624e
+		lineageTag: 27652fe6-36e4-4780-b012-4d1cc9468c63
 		summarizeBy: none
 		sourceColumn: did_game_have_cheater
 
@@ -185,7 +177,7 @@ table games
 
 	column game_mode
 		dataType: string
-		lineageTag: b6eba7cd-4661-4eeb-91c7-c859a5ddcdf5
+		lineageTag: ed67925e-2de8-4766-a2f6-61037d6d4c1a
 		summarizeBy: none
 		sourceColumn: game_mode
 
@@ -193,23 +185,20 @@ table games
 
 	column game_type
 		dataType: string
-		lineageTag: 534cf7bc-7ee1-4abe-92dc-9674e7a0edc5
+		lineageTag: ed750240-cae6-462e-874d-0b3abbaaa841
 		summarizeBy: none
 		sourceColumn: game_type
 
 		annotation SummarizationSetBy = Automatic
 
-	partition games = m
+	partition Games = m
 		mode: import
+		queryGroup: 'Model tables\Facts'
 		source =
 				let
-				  Source = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/1F4i1LoJVP8sCAxWBG-yeh64kvbeuu2XD-2Y34XvounA/edit?gid=0#gid=0"),
-				  #"Navigation 1" = Source{[name = "games", ItemKind = "Table"]}[Data],
-				  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
-				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"game_id", type text}, {"survivor_id", type text}, {"map_id", type text}, {"killer_id", type text}, {"item_id", type text}, {"addon_id", type text}, {"date_game_played", type date}, {"time_game_started", type time}, {"time_game_ended", type time}, {"time_of_death", type time}, {"escaped_through_hatch", type logical}, {"personal_hook_stages", Int64.Type}, {"team_hook_stages", Int64.Type}, {"fresh_hooks", Int64.Type}, {"amount_of_survivors_escaped", Int64.Type}, {"generators_completed", Int64.Type}, {"blood_points", Int64.Type}, {"did_killer_quit", type logical}, {"was_killer_farming", type logical}, {"did_game_have_cheater", type logical}, {"game_mode", type text}, {"game_type", type text}}, "en-US"),
-				  #"Choose columns" = Table.SelectColumns(#"Changed column type", {"game_id", "survivor_id", "map_id", "killer_id", "item_id", "addon_id", "date_game_played", "time_game_started", "time_game_ended", "time_of_death", "escaped_through_hatch", "personal_hook_stages", "team_hook_stages", "fresh_hooks", "amount_of_survivors_escaped", "generators_completed", "blood_points", "did_killer_quit", "was_killer_farming", "did_game_have_cheater", "game_mode", "game_type"})
+				  Source = games_stage
 				in
-				  #"Choose columns"
+				  Source
 
 	annotation PBI_ResultType = Table
 
