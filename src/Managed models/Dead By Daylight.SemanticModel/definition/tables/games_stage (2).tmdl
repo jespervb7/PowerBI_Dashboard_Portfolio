@@ -1,7 +1,7 @@
 table 'games_stage (2)'
 	lineageTag: 9a1a3074-843c-4fa8-8149-1778ca400db3
 
-	column survivor_id
+	column 'Survivor Id'
 		dataType: string
 		lineageTag: 51586bc9-ca52-4c58-9dff-6cffb10ba69f
 		summarizeBy: none
@@ -9,7 +9,7 @@ table 'games_stage (2)'
 
 		annotation SummarizationSetBy = Automatic
 
-	column map_id
+	column 'Map Id'
 		dataType: string
 		lineageTag: fe36fcba-021e-4d30-aede-8d726362fb63
 		summarizeBy: none
@@ -17,7 +17,7 @@ table 'games_stage (2)'
 
 		annotation SummarizationSetBy = Automatic
 
-	column killer_id
+	column 'Killer Id'
 		dataType: string
 		lineageTag: b9065feb-38ce-41ba-a773-ae5a6ab002cb
 		summarizeBy: none
@@ -25,7 +25,7 @@ table 'games_stage (2)'
 
 		annotation SummarizationSetBy = Automatic
 
-	column item_id
+	column 'Item Id'
 		dataType: string
 		lineageTag: f6de4717-f0a9-41d6-a1f9-ca37c5d1bfe8
 		summarizeBy: none
@@ -33,7 +33,7 @@ table 'games_stage (2)'
 
 		annotation SummarizationSetBy = Automatic
 
-	column addon_id
+	column 'Addon Id'
 		dataType: string
 		lineageTag: 65d4681a-f44d-435f-97b9-710901ebf49a
 		summarizeBy: none
@@ -41,7 +41,7 @@ table 'games_stage (2)'
 
 		annotation SummarizationSetBy = Automatic
 
-	column date_game_played
+	column 'Date Game Played'
 		dataType: dateTime
 		formatString: Long Date
 		lineageTag: 73d8c45b-58ae-44aa-818b-1dea9891f9af
@@ -52,7 +52,7 @@ table 'games_stage (2)'
 
 		annotation UnderlyingDateTimeDataType = Date
 
-	column time_game_started
+	column 'Time Game Started'
 		dataType: dateTime
 		formatString: Long Time
 		lineageTag: 59764805-e052-42ea-91d4-35d5999abafe
@@ -63,7 +63,7 @@ table 'games_stage (2)'
 
 		annotation UnderlyingDateTimeDataType = Time
 
-	column time_game_ended
+	column 'Time Game Ended'
 		dataType: dateTime
 		formatString: Long Time
 		lineageTag: 6d53da85-e2e3-48da-a8ac-7a7b4f2477e4
@@ -74,7 +74,7 @@ table 'games_stage (2)'
 
 		annotation UnderlyingDateTimeDataType = Time
 
-	column time_of_death
+	column 'Time Of Death'
 		dataType: dateTime
 		formatString: Long Time
 		lineageTag: bf7c5919-eed2-418f-ba68-3d48e60dd057
@@ -85,7 +85,7 @@ table 'games_stage (2)'
 
 		annotation UnderlyingDateTimeDataType = Time
 
-	column escaped_through_hatch
+	column 'Escaped Through Hatch'
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
 		lineageTag: 4c5e110b-1bc2-436b-9dba-84b8ccea8049
@@ -94,7 +94,7 @@ table 'games_stage (2)'
 
 		annotation SummarizationSetBy = Automatic
 
-	column personal_hook_stages
+	column 'Personal Hook Stages'
 		dataType: int64
 		formatString: 0
 		lineageTag: f71806b2-1caf-41df-82be-67d46a379874
@@ -103,7 +103,7 @@ table 'games_stage (2)'
 
 		annotation SummarizationSetBy = Automatic
 
-	column team_hook_stages
+	column 'Team Hook Stages'
 		dataType: int64
 		formatString: 0
 		lineageTag: 194e6ed0-dd5b-4c87-a0ed-d3f06fa3c3c3
@@ -112,7 +112,7 @@ table 'games_stage (2)'
 
 		annotation SummarizationSetBy = Automatic
 
-	column fresh_hooks
+	column 'Fresh Hooks'
 		dataType: int64
 		formatString: 0
 		lineageTag: d0628767-a4f6-4266-92f4-6a516f8f06e6
@@ -121,7 +121,7 @@ table 'games_stage (2)'
 
 		annotation SummarizationSetBy = Automatic
 
-	column amount_of_survivors_escaped
+	column 'Amount Of Survivors Escaped'
 		dataType: int64
 		formatString: 0
 		lineageTag: 430340ec-dc4f-4aa5-a274-fa35ba991496
@@ -130,7 +130,7 @@ table 'games_stage (2)'
 
 		annotation SummarizationSetBy = Automatic
 
-	column generators_completed
+	column 'Generators Completed'
 		dataType: int64
 		formatString: 0
 		lineageTag: fcc5e044-ae44-4cef-8202-dfd37dcca433
@@ -139,7 +139,7 @@ table 'games_stage (2)'
 
 		annotation SummarizationSetBy = Automatic
 
-	column blood_points
+	column 'Blood Points'
 		dataType: int64
 		formatString: 0
 		lineageTag: 51118c6d-7cf6-48fd-b16b-c9d490ede55c
@@ -148,7 +148,7 @@ table 'games_stage (2)'
 
 		annotation SummarizationSetBy = Automatic
 
-	column did_killer_quit
+	column 'Did Killer Quit'
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
 		lineageTag: 581fb56e-fa69-4c95-b0c8-570845cecfcf
@@ -157,7 +157,7 @@ table 'games_stage (2)'
 
 		annotation SummarizationSetBy = Automatic
 
-	column was_killer_farming
+	column 'Was Killer Farming'
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
 		lineageTag: d55682f1-e655-4af4-9d3e-87ddb950e07d
@@ -166,7 +166,7 @@ table 'games_stage (2)'
 
 		annotation SummarizationSetBy = Automatic
 
-	column did_game_have_cheater
+	column 'Did Game Have Cheater'
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
 		lineageTag: db5cd4c9-11ca-47b6-8770-fe3e4a0230ee
@@ -175,7 +175,7 @@ table 'games_stage (2)'
 
 		annotation SummarizationSetBy = Automatic
 
-	column game_mode
+	column 'Game Mode'
 		dataType: string
 		lineageTag: f70314d4-ba04-4c1b-a050-1898def192e8
 		summarizeBy: none
@@ -183,7 +183,7 @@ table 'games_stage (2)'
 
 		annotation SummarizationSetBy = Automatic
 
-	column game_type
+	column 'Game Type'
 		dataType: string
 		lineageTag: bcc380b0-7134-4c79-a3f8-f255802a724f
 		summarizeBy: none
