@@ -5,21 +5,18 @@ table _Measures
 		formatString: 0
 		lineageTag: 2008c1aa-a5fe-4c31-93f5-3549203657ad
 
-	column Dummy
-		dataType: string
-		lineageTag: 70cd124c-d301-4d53-9d73-4ed000002461
-		summarizeBy: none
-		sourceColumn: Dummy
-
-		annotation SummarizationSetBy = Automatic
+	measure 'Total Blood Points earned' = SUM(Games[Blood Points])
+		formatString: 0
+		lineageTag: 330fb8a8-c91c-470d-8b04-f077963abbf4
 
 	partition _Measures = m
 		mode: import
 		source =
 				let
-					Source = #table({"Dummy"}, {})
+					Source = #table({"Dummy"}, {}),
+				  #"Removed Columns" = Table.RemoveColumns(Source, {"Dummy"})
 				in
-					Source
+					#"Removed Columns"
 
 	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}
 

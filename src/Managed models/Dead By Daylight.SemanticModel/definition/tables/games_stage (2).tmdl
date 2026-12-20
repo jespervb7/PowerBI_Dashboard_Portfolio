@@ -1,0 +1,204 @@
+table 'games_stage (2)'
+	lineageTag: 9a1a3074-843c-4fa8-8149-1778ca400db3
+
+	column survivor_id
+		dataType: string
+		lineageTag: 51586bc9-ca52-4c58-9dff-6cffb10ba69f
+		summarizeBy: none
+		sourceColumn: survivor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column map_id
+		dataType: string
+		lineageTag: fe36fcba-021e-4d30-aede-8d726362fb63
+		summarizeBy: none
+		sourceColumn: map_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column killer_id
+		dataType: string
+		lineageTag: b9065feb-38ce-41ba-a773-ae5a6ab002cb
+		summarizeBy: none
+		sourceColumn: killer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_id
+		dataType: string
+		lineageTag: f6de4717-f0a9-41d6-a1f9-ca37c5d1bfe8
+		summarizeBy: none
+		sourceColumn: item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column addon_id
+		dataType: string
+		lineageTag: 65d4681a-f44d-435f-97b9-710901ebf49a
+		summarizeBy: none
+		sourceColumn: addon_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_game_played
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 73d8c45b-58ae-44aa-818b-1dea9891f9af
+		summarizeBy: none
+		sourceColumn: date_game_played
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column time_game_started
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 59764805-e052-42ea-91d4-35d5999abafe
+		summarizeBy: none
+		sourceColumn: time_game_started
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column time_game_ended
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 6d53da85-e2e3-48da-a8ac-7a7b4f2477e4
+		summarizeBy: none
+		sourceColumn: time_game_ended
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column time_of_death
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: bf7c5919-eed2-418f-ba68-3d48e60dd057
+		summarizeBy: none
+		sourceColumn: time_of_death
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column escaped_through_hatch
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4c5e110b-1bc2-436b-9dba-84b8ccea8049
+		summarizeBy: none
+		sourceColumn: escaped_through_hatch
+
+		annotation SummarizationSetBy = Automatic
+
+	column personal_hook_stages
+		dataType: int64
+		formatString: 0
+		lineageTag: f71806b2-1caf-41df-82be-67d46a379874
+		summarizeBy: sum
+		sourceColumn: personal_hook_stages
+
+		annotation SummarizationSetBy = Automatic
+
+	column team_hook_stages
+		dataType: int64
+		formatString: 0
+		lineageTag: 194e6ed0-dd5b-4c87-a0ed-d3f06fa3c3c3
+		summarizeBy: sum
+		sourceColumn: team_hook_stages
+
+		annotation SummarizationSetBy = Automatic
+
+	column fresh_hooks
+		dataType: int64
+		formatString: 0
+		lineageTag: d0628767-a4f6-4266-92f4-6a516f8f06e6
+		summarizeBy: sum
+		sourceColumn: fresh_hooks
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_of_survivors_escaped
+		dataType: int64
+		formatString: 0
+		lineageTag: 430340ec-dc4f-4aa5-a274-fa35ba991496
+		summarizeBy: sum
+		sourceColumn: amount_of_survivors_escaped
+
+		annotation SummarizationSetBy = Automatic
+
+	column generators_completed
+		dataType: int64
+		formatString: 0
+		lineageTag: fcc5e044-ae44-4cef-8202-dfd37dcca433
+		summarizeBy: sum
+		sourceColumn: generators_completed
+
+		annotation SummarizationSetBy = Automatic
+
+	column blood_points
+		dataType: int64
+		formatString: 0
+		lineageTag: 51118c6d-7cf6-48fd-b16b-c9d490ede55c
+		summarizeBy: sum
+		sourceColumn: blood_points
+
+		annotation SummarizationSetBy = Automatic
+
+	column did_killer_quit
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 581fb56e-fa69-4c95-b0c8-570845cecfcf
+		summarizeBy: none
+		sourceColumn: did_killer_quit
+
+		annotation SummarizationSetBy = Automatic
+
+	column was_killer_farming
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d55682f1-e655-4af4-9d3e-87ddb950e07d
+		summarizeBy: none
+		sourceColumn: was_killer_farming
+
+		annotation SummarizationSetBy = Automatic
+
+	column did_game_have_cheater
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: db5cd4c9-11ca-47b6-8770-fe3e4a0230ee
+		summarizeBy: none
+		sourceColumn: did_game_have_cheater
+
+		annotation SummarizationSetBy = Automatic
+
+	column game_mode
+		dataType: string
+		lineageTag: f70314d4-ba04-4c1b-a050-1898def192e8
+		summarizeBy: none
+		sourceColumn: game_mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column game_type
+		dataType: string
+		lineageTag: bcc380b0-7134-4c79-a3f8-f255802a724f
+		summarizeBy: none
+		sourceColumn: game_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'games_stage (2)' = m
+		mode: import
+		queryGroup: Staging
+		source =
+				let
+				  Source = games_stage
+				in
+				  Source
+
+	annotation PBI_ResultType = Table
+
