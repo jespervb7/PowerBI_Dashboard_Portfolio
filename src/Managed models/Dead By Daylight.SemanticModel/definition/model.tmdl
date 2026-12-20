@@ -33,7 +33,7 @@ queryGroup 'Model tables\Bridge'
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["games_stage","survivors","items","item_type","killers","maps","addons","SheetUrl","Games","Item Addon","Map","Survivor","Killer","Item","Bridge Addon","Date","_Measures","games_stage (2)"]
+annotation PBI_QueryOrder = ["games_stage","survivors","items","item_type","killers","maps","addons","SheetUrl","Games","Item Addon","Map","Survivor","Killer","Item","Bridge Addon","Date","_Measures"]
 
 annotation PBI_ProTooling = ["DevMode","WebModelingEdit","TMDLView_Desktop"]
 
@@ -50,7 +50,6 @@ ref table Item
 ref table 'Bridge Addon'
 ref table Date
 ref table _Measures
-ref table 'games_stage (2)'
 
 ref cultureInfo en-US
 
