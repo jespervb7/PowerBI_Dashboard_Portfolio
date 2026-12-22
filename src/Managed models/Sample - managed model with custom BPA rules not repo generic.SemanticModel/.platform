@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Sample - managed model with custom BPA rules not repo generic"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e3f2309e-c1db-a6a7-4530-ffd98bee2d06"
+  }
+}

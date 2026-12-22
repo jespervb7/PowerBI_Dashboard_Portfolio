@@ -1,0 +1,188 @@
+table games
+	lineageTag: e50e21e2-da07-4d65-9333-52c46071fdac
+
+	column Column1
+		dataType: string
+		lineageTag: 11793f00-2385-4e69-8eab-63f688bf6bcc
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column2
+		dataType: string
+		lineageTag: 67aec0e4-696c-4ad8-86b5-4cca00f08dac
+		summarizeBy: none
+		sourceColumn: Column2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column3
+		dataType: string
+		lineageTag: a15f823d-0084-4544-b062-f5eb94e74d9d
+		summarizeBy: none
+		sourceColumn: Column3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column4
+		dataType: string
+		lineageTag: 4ceb008b-d90a-4b9a-bac8-61a7c4e60bae
+		summarizeBy: none
+		sourceColumn: Column4
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column5
+		dataType: string
+		lineageTag: 3485eb91-0563-4519-8d76-0ba617beb6f8
+		summarizeBy: none
+		sourceColumn: Column5
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column6
+		dataType: string
+		lineageTag: 2b500bbb-799d-4a7e-9405-467ba62cf7fc
+		summarizeBy: none
+		sourceColumn: Column6
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column7
+		dataType: string
+		lineageTag: 1e86a698-5173-4107-8d42-554235cf5960
+		summarizeBy: none
+		sourceColumn: Column7
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column8
+		dataType: string
+		lineageTag: f8af9c07-c7c9-43a6-ac47-48380221df92
+		summarizeBy: none
+		sourceColumn: Column8
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column9
+		dataType: string
+		lineageTag: 6e7f8e89-b4d0-43ba-9eec-c1c3f56a1848
+		summarizeBy: none
+		sourceColumn: Column9
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column10
+		dataType: string
+		lineageTag: 3058713a-21a2-4b3a-926a-65c322c3b863
+		summarizeBy: none
+		sourceColumn: Column10
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column11
+		dataType: string
+		lineageTag: 5eefb4d0-2083-409d-95f0-8e7ca176ad0f
+		summarizeBy: none
+		sourceColumn: Column11
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column12
+		dataType: string
+		lineageTag: 831d80ed-4900-4407-8b2c-8f1763adb254
+		summarizeBy: none
+		sourceColumn: Column12
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column13
+		dataType: string
+		lineageTag: 1a3a096b-3b7d-49c1-aaec-f6b7d1e649c5
+		summarizeBy: none
+		sourceColumn: Column13
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column14
+		dataType: string
+		lineageTag: c4cc4c6c-fe8b-48d0-aadb-1b2682690c8f
+		summarizeBy: none
+		sourceColumn: Column14
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column15
+		dataType: string
+		lineageTag: 0c88c8e2-944b-40d2-b9f0-0ea66ebbf858
+		summarizeBy: none
+		sourceColumn: Column15
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column16
+		dataType: string
+		lineageTag: 12e7747d-7245-44c6-a5e3-cd1bf181b614
+		summarizeBy: none
+		sourceColumn: Column16
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column17
+		dataType: string
+		lineageTag: f4e92b53-451b-405d-92fc-04815afaa1db
+		summarizeBy: none
+		sourceColumn: Column17
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column18
+		dataType: string
+		lineageTag: b4c0ce5e-484d-4d32-bbc9-47ac0f0ea6c6
+		summarizeBy: none
+		sourceColumn: Column18
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column19
+		dataType: string
+		lineageTag: 7a10a4d9-e30a-402c-987b-5ff30239d905
+		summarizeBy: none
+		sourceColumn: Column19
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column20
+		dataType: string
+		lineageTag: a1aa47d6-eaec-43f7-af1f-caaa39a35c12
+		summarizeBy: none
+		sourceColumn: Column20
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column21
+		dataType: string
+		lineageTag: f7b3636c-c693-4904-acfa-b63d73c0bc1d
+		summarizeBy: none
+		sourceColumn: Column21
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column22
+		dataType: string
+		lineageTag: c6c3bc64-8266-4306-81e3-33b8007a1ea0
+		summarizeBy: none
+		sourceColumn: Column22
+
+		annotation SummarizationSetBy = Automatic
+
+	partition games = m
+		mode: import
+		source =
+				let
+				  Source = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/1F4i1LoJVP8sCAxWBG-yeh64kvbeuu2XD-2Y34XvounA/edit"),
+				  #"Navigation 1" = Source{[name = "games", ItemKind = "Table"]}[Data]
+				in
+				  #"Navigation 1"
+
