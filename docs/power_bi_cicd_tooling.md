@@ -70,7 +70,7 @@ workspace, and an admin must enable it. See
 # Timeline
 
 **Power BI's project format (PBIP) left preview in September 2026, three years
-after it first appeared.** Microsoft's deployment tool `fabric-cicd` has been
+after its public preview began on 14 June 2023.** Microsoft's deployment tool `fabric-cicd` has been
 officially supported since February 2026, so the technology is no longer the
 main reason to wait. Some parts are still in preview.
 
@@ -113,7 +113,7 @@ formally.
 | 22 Sep 2020 \* | Deployment pipelines: generally available | [Microsoft announcement](https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/announcing-deployment-pipelines-general-availability-ga/5175774) |
 | 11 Apr 2023 \* | TMDL: preview | [Microsoft announcement](https://powerbi.microsoft.com/en-us/blog/announcing-public-preview-of-the-tabular-model-definition-language-tmdl/) |
 | 24 May 2023 \* | Fabric Git integration: preview, with Azure DevOps | [Microsoft announcement](https://blog.fabric.microsoft.com/en-US/blog/introducing-git-integration-in-microsoft-fabric-for-seamless-source-control-management/) |
-| June 2023 \* | PBIP: preview | [Microsoft monthly summary](https://powerbi.microsoft.com/en-us/blog/power-bi-june-2023-feature-summary/) |
+| 14 Jun 2023 \* | PBIP: public preview announced | [Microsoft monthly summary](https://powerbi.microsoft.com/en-us/blog/power-bi-june-2023-feature-summary/) |
 | June 2024 \* | PBIR: preview | [Microsoft monthly summary](https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-bi-june-2024-feature-summary/5174451) |
 | July 2024 \* | Fabric Git integration: GitHub support in preview | [Microsoft announcement](https://blog.fabric.microsoft.com/en-US/blog/announcing-github-integration-for-source-control-preview/) |
 | 16 Jul 2024 | pbi-tools: version 1.0 | [pbi-tools release notes](https://github.com/pbi-tools/pbi-tools/blob/main/RELEASE_NOTES.md) |
