@@ -9,9 +9,9 @@ Steps:
 3. Run the ruleset with Tabular Editor against every semantic model
    (``*.SemanticModel`` folders under ``src/``) or under ``--path``.
 
-In GitHub Actions the output is wrapped in an outer ``::group::`` for
-the whole run with a ``::group::`` per model, and Tabular Editor emits
-``::warning::``/``::error::`` annotations. Locally plain headers are
+In GitHub Actions each model's output is wrapped in its own
+``::group::``, and Tabular Editor emits ``::warning::``/``::error::``
+annotations. Locally plain headers are
 printed instead. The exit code is non-zero if any model fails.
 
 Environment variables (all optional):
@@ -367,17 +367,16 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     failed: list[str] = []
-    noun = "model" if len(models) == 1 else "models"
-    with log_group(f"Best Practice Analyzer ({len(models)} {noun})"):
-        for model_dir in models:
-            name = model_dir.name.removesuffix(".SemanticModel")
-            with log_group(f"BPA: {name}"):
-                source = model_source(model_dir)
-                if source is None:
-                    logger.error("No definition/ or model.bim in %s", name)
-                    failed.append(name)
-                elif not run_bpa(exe, source, RULESET):
-                    failed.append(name)
+    title = "Running Best Practice Analyzer (BPA) for Semantic Model"
+    for model_dir in models:
+        name = model_dir.name.removesuffix(".SemanticModel")
+        with log_group(f"{title}: {name}"):
+            source = model_source(model_dir)
+            if source is None:
+                logger.error("No definition/ or model.bim in %s", name)
+                failed.append(name)
+            elif not run_bpa(exe, source, RULESET):
+                failed.append(name)
 
     passed = len(models) - len(failed)
     logger.info("BPA summary: %d passed, %d failed.", passed, len(failed))
