@@ -1,0 +1,48 @@
+table Item
+	lineageTag: 759cb0f2-429f-4260-9a94-4aa597ee0fb4
+
+	column 'Item Id'
+		dataType: string
+		isHidden
+		isKey
+		isAvailableInMdx: false
+		lineageTag: cbeb926e-d25d-458c-bd69-d80e24074dca
+		summarizeBy: none
+		sourceColumn: item_id
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Ingame Name'
+		dataType: string
+		lineageTag: bfc8ddef-9a28-42d7-a610-139673c83277
+		summarizeBy: none
+		sourceColumn: item_ingame_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Name'
+		dataType: string
+		lineageTag: fb20885e-ac10-41c2-860e-e1737f790174
+		summarizeBy: none
+		sourceColumn: item_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Item = m
+		mode: import
+		queryGroup: 'Model tables\Dimensions'
+		source =
+				let
+				  Source = items,
+				  #"Merged queries" = Table.NestedJoin(Source, {"item_type_id"}, item_type, {"item_type_id"}, "item_type", JoinKind.LeftOuter),
+				  #"Expanded item_type" = Table.ExpandTableColumn(#"Merged queries", "item_type", {"item_type_id", "item_name"}, {"item_type_id.1", "item_name"}),
+				  #"Choose columns" = Table.SelectColumns(#"Expanded item_type", {"item_id", "item_ingame_name", "item_name"})
+				in
+				  #"Choose columns"
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["MINIMIZE_POWER_QUERY_TRANSFORMATIONS"]}
+
+	annotation PBI_ResultType = Table
+

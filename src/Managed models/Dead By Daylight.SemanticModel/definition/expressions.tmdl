@@ -1,0 +1,103 @@
+expression SheetUrl = "https://docs.google.com/spreadsheets/d/1F4i1LoJVP8sCAxWBG-yeh64kvbeuu2XD-2Y34XvounA/edit?gid=0#gid=0" meta [IsParameterQuery = true, IsParameterQueryRequired = false, Type = type any]
+	lineageTag: 0f7ccc98-60aa-4a5f-9163-a3520c01a880
+
+	annotation PBI_ResultType = Text
+
+expression games_stage =
+		let
+		  Source = GoogleSheets.Contents(SheetUrl),
+		  #"Navigation 1" = Source{[name = "games", ItemKind = "Table"]}[Data],
+		  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+		  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"game_id", type text}, {"survivor_id", type text}, {"map_id", type text}, {"killer_id", type text}, {"item_id", type text}, {"addon_id", type text}, {"date_game_played", type date}, {"time_game_started", type time}, {"time_game_ended", type time}, {"time_of_death", type time}, {"escaped_through_hatch", type logical}, {"personal_hook_stages", Int64.Type}, {"team_hook_stages", Int64.Type}, {"fresh_hooks", Int64.Type}, {"amount_of_survivors_escaped", Int64.Type}, {"generators_completed", Int64.Type}, {"blood_points", Int64.Type}, {"did_killer_quit", type logical}, {"was_killer_farming", type logical}, {"did_game_have_cheater", type logical}, {"game_mode", type text}, {"game_type", type text}}, "en-US"),
+		  #"Choose columns" = Table.SelectColumns(#"Changed column type", {"survivor_id", "map_id", "killer_id", "item_id", "addon_id", "date_game_played", "time_game_started", "time_game_ended", "time_of_death", "escaped_through_hatch", "personal_hook_stages", "team_hook_stages", "fresh_hooks", "amount_of_survivors_escaped", "generators_completed", "blood_points", "did_killer_quit", "was_killer_farming", "did_game_have_cheater", "game_mode", "game_type"})
+		in
+		  #"Choose columns"
+	lineageTag: 624cf7d2-8794-4070-bf2b-a653d2bf0ef8
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression survivors =
+		let
+		  Source = GoogleSheets.Contents(SheetUrl),
+		  #"Navigation 1" = Source{[name = "survivors", ItemKind = "Table"]}[Data],
+		  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+		  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"survivor_id", type text}, {"survivor_ingame_name", type text}}, "en-US"),
+		  #"Choose columns" = Table.SelectColumns(#"Changed column type", {"survivor_id", "survivor_ingame_name"})
+		in
+		  #"Choose columns"
+	lineageTag: d5ef69ca-d35c-47f1-a8c2-1b939bdeac91
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression items =
+		let
+		  Source = GoogleSheets.Contents(SheetUrl),
+		  #"Navigation 1" = Source{[name = "items", ItemKind = "Table"]}[Data],
+		  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+		  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"item_id", type text}, {"item_type_id", type text}, {"item_ingame_name", type text}}, "en-US"),
+		  #"Choose columns" = Table.SelectColumns(#"Changed column type", {"item_id", "item_type_id", "item_ingame_name"})
+		in
+		  #"Choose columns"
+	lineageTag: d245e4d9-fdab-4154-9346-7ad9e7a6e9f1
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression item_type =
+		let
+		  Source = GoogleSheets.Contents(SheetUrl),
+		  #"Navigation 1" = Source{[name = "item_type", ItemKind = "Table"]}[Data],
+		  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+		  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"item_type_id", type text}, {"item_name", type text}}, "en-US"),
+		  #"Choose columns" = Table.SelectColumns(#"Changed column type", {"item_type_id", "item_name"})
+		in
+		  #"Choose columns"
+	lineageTag: d61daef6-7245-4015-8d09-6a7d91fabef0
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression killers =
+		let
+		  Source = GoogleSheets.Contents(SheetUrl),
+		  #"Navigation 1" = Source{[name = "killers", ItemKind = "Table"]}[Data],
+		  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+		  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"killer_id", type text}, {"killer_ingame_name", type text}, {"killer_image", type text}, {"created_at", type datetime}, {"created_by", type text}}, "en-US"),
+		  #"Choose columns" = Table.SelectColumns(#"Changed column type", {"killer_id", "killer_ingame_name", "killer_image", "created_at", "created_by"})
+		in
+		  #"Choose columns"
+	lineageTag: 5b6cef96-301e-468a-a89f-fa7202c14ba9
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression maps =
+		let
+		  Source = GoogleSheets.Contents(SheetUrl),
+		  #"Navigation 1" = Source{[name = "maps", ItemKind = "Table"]}[Data],
+		  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+		  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"map_id", type text}, {"map_ingame_name", type text}, {"map_realm", type text}}, "en-US"),
+		  #"Choose columns" = Table.SelectColumns(#"Changed column type", {"map_id", "map_ingame_name", "map_realm"})
+		in
+		  #"Choose columns"
+	lineageTag: 3b3cfdc6-b436-4ad2-8e17-3a88fa938f76
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression addons =
+		let
+		  Source = GoogleSheets.Contents(SheetUrl),
+		  #"Navigation 1" = Source{[name = "addons", ItemKind = "Table"]}[Data],
+		  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+		  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"addon_id", type text}, {"item_type_id", type text}, {"addon_ingame_name", type text}}, "en-US"),
+		  #"Choose columns" = Table.SelectColumns(#"Changed column type", {"addon_id", "item_type_id", "addon_ingame_name"})
+		in
+		  #"Choose columns"
+	lineageTag: 02daff2a-4d47-42cb-95a2-c119a1351b74
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+

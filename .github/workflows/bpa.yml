@@ -1,0 +1,37 @@
+name: Best Practice Analyzer
+
+on:
+  pull_request:
+    paths:
+      - "src/**/*.SemanticModel/**"
+      - ".github/workflows/bpa.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/**/*.SemanticModel/**"
+      - ".github/workflows/bpa.yml"
+  workflow_dispatch:
+    inputs:
+      path:
+        description: >-
+          Optional: a *.SemanticModel folder or a folder to search,
+          relative to the repo root. Leave empty for all models.
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bpa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bpa:
+    # Shared workflow: picks a Windows runner, installs Tabular Editor
+    # and runs the bundled general BPA ruleset on every model.
+    uses: jespervb7/shared_actions/.github/workflows/powerbi-bpa.yml@main
+    with:
+      path: ${{ inputs.path || 'src' }}
+      # Optional: pin a Tabular Editor release for repeatable results.
+      # tabular-editor-download-url: https://github.com/TabularEditor/TabularEditor/releases/download/2.29.0/TabularEditor.Portable.zip
