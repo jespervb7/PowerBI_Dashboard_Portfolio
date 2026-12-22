@@ -10,5 +10,11 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_QueryOrder = ["games"]
 
+annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":[]}
+
+annotation BestPracticeAnalyzer_ExternalRuleFiles = ["C:\\Users\\jespe\\Downloads\\BPARules.json"]
+
+annotation __TEdtr = 1
+
 ref table games
 
