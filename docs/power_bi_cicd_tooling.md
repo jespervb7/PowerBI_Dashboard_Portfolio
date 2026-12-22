@@ -67,6 +67,74 @@ workspace, and an admin must enable it. See
 3. **Only if capacity is available:** consider Fabric Git integration or
    deployment pipelines.
 
+# Timeline
+
+**Power BI's project format (PBIP) left preview in September 2026, three years
+after it first appeared.** Microsoft's deployment tool `fabric-cicd` has been
+officially supported since February 2026, so the technology is no longer the
+main reason to wait. Some parts are still in preview.
+
+```mermaid
+timeline
+    title Power BI CI/CD milestones
+    section Closed files
+        2018 : pbi-tools starts
+        2020 : Deployment pipelines available
+    section Readable text, in preview
+        2023 : TMDL preview : Git integration preview : PBIP preview
+        2024 : PBIR preview : GitHub support preview : TMDL available : pbir-utils
+        2025 : fabric-cicd first release : Fabric CLI 1.0
+    section Supported foundation
+        2026 : fabric-cicd supported, then 1.0 : pbir-cli : Tabular Editor CLI preview : PBIP and PBIR available : fab-test beta
+```
+
+What each phase made possible:
+
+- **Before 2023:** a report was one binary PBIX file. Deployment pipelines
+  could promote content, but reviewing changes needed community tools.
+- **2023 to 2025:** reports and models became text files, so changes could be
+  tracked, reviewed and checked automatically. Much of this was in preview.
+- **2026:** the format and the main deployment tool became supported.
+
+Still in preview or beta: semantic models in Fabric Git integration, the
+Tabular Editor CLI and fab-test. PBIX isn't being retired.
+
+## Dates and sources
+
+Checked on 2026-12-22. Dates marked \* were read from search results because
+the announcement pages couldn't be opened; confirm them before quoting them
+formally.
+
+| Date | Milestone | Source |
+| --- | --- | --- |
+| 26 Feb 2018 | pbi-tools: first version in its release notes | [pbi-tools release notes](https://github.com/pbi-tools/pbi-tools/blob/main/RELEASE_NOTES.md) |
+| May 2020 \* | Deployment pipelines: preview | [Microsoft announcement](https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/introducing-power-bi-deployment-pipelines-preview/5175853) |
+| 9 Jun 2020 | pbi-tools: 1.0 alpha | [pbi-tools release notes](https://github.com/pbi-tools/pbi-tools/blob/main/RELEASE_NOTES.md) |
+| 22 Sep 2020 \* | Deployment pipelines: generally available | [Microsoft announcement](https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/announcing-deployment-pipelines-general-availability-ga/5175774) |
+| 11 Apr 2023 \* | TMDL: preview | [Microsoft announcement](https://powerbi.microsoft.com/en-us/blog/announcing-public-preview-of-the-tabular-model-definition-language-tmdl/) |
+| 24 May 2023 \* | Fabric Git integration: preview, with Azure DevOps | [Microsoft announcement](https://blog.fabric.microsoft.com/en-US/blog/introducing-git-integration-in-microsoft-fabric-for-seamless-source-control-management/) |
+| June 2023 \* | PBIP: preview | [Microsoft monthly summary](https://powerbi.microsoft.com/en-us/blog/power-bi-june-2023-feature-summary/) |
+| June 2024 \* | PBIR: preview | [Microsoft monthly summary](https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-bi-june-2024-feature-summary/5174451) |
+| July 2024 \* | Fabric Git integration: GitHub support in preview | [Microsoft announcement](https://blog.fabric.microsoft.com/en-US/blog/announcing-github-integration-for-source-control-preview/) |
+| 16 Jul 2024 | pbi-tools: version 1.0 | [pbi-tools release notes](https://github.com/pbi-tools/pbi-tools/blob/main/RELEASE_NOTES.md) |
+| 2 Aug 2024 \* | TMDL: generally available | [Microsoft announcement](https://powerbi.microsoft.com/en-us/blog/announcing-general-availability-of-tabular-model-definition-language-tmdl/) |
+| 23 Aug 2024 | pbir-utils: first release | [PyPI](https://pypi.org/project/pbir-utils/#history) |
+| 23 Jan 2025 | fabric-cicd: first release | [PyPI](https://pypi.org/project/fabric-cicd/#history) |
+| 25 Mar 2025 | Fabric CLI: first release | [PyPI](https://pypi.org/project/ms-fabric-cli/#history) |
+| 14 May 2025 | Fabric CLI: version 1.0 | [PyPI](https://pypi.org/project/ms-fabric-cli/#history) |
+| 1 Dec 2025 | pbir-utils: version 1.0 | [PyPI](https://pypi.org/project/pbir-utils/#history) |
+| 19 Feb 2026 \* | fabric-cicd: officially supported by Microsoft | [Microsoft announcement](https://blog.fabric.microsoft.com/en-US/blog/announcing-official-support-for-microsoft-fabric-cicd-tool/) |
+| 3 Apr 2026 | pbir-cli: first release | [PyPI](https://pypi.org/project/pbir-cli/#history) |
+| 20 Apr 2026 | fabric-cicd: version 1.0 | [PyPI](https://pypi.org/project/fabric-cicd/#history) |
+| By 1 Jun 2026 \* | Tabular Editor CLI: limited public preview | [Curated SQL](https://curatedsql.com/2026/06/01/tabular-editor-cli-preview-available/) |
+| September 2026 | PBIP: generally available | [Microsoft Learn](https://learn.microsoft.com/power-bi/fundamentals/desktop-latest-update-archive#september-2026-update) |
+| September 2026 | PBIR: generally available and the default | [Microsoft Learn](https://learn.microsoft.com/power-bi/developer/projects/projects-report#pbir-format) |
+| 29 Sep 2026 | fab-test: first beta | [PyPI](https://pypi.org/project/cft-fab-test/#history) |
+| 24 Nov 2026 | Data models still marked preview in Fabric Git integration (page date) | [Microsoft Learn](https://learn.microsoft.com/fabric/cicd/git-integration/intro-to-git-integration) |
+
+Left out because no reliable launch date was found: Tabular Editor 2, ALM
+Toolkit and PBI Inspector (in use by 2023).
+
 # Scenarios
 
 Both scenarios use the same idea: **general** rules apply to every dashboard,
@@ -183,14 +251,7 @@ uvx pbir-utils validate "$name.Report" \
 
 # Todo
 
-- [ ] **Timeline chart: PBIP and CI/CD maturity**
-  - Show when PBIP, TMDL and PBIR were introduced, in preview and in general
-    availability.
-  - Plot when the main tools appeared: pbi-tools, Tabular Editor CLI, Fabric
-    Git integration, PBI Inspector and `fabric-cicd`.
-  - Explain what each step made possible, from manual PBIX publishing to
-    automated validation and deployment.
-  - Add a source for every date.
+- [x] **Timeline chart: PBIP and CI/CD maturity**: see [Timeline](#timeline).
 - [ ] **Diagrams: shared GitHub Actions repo**
   - Goal: manage all validations in one central place, as the standard way of
     working.
