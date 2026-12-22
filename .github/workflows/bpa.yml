@@ -1,0 +1,60 @@
+name: Best Practice Analyzer
+
+on:
+  pull_request:
+    paths:
+      - "src/**/*.SemanticModel/**"
+      - "scripts/run_bpa.py"
+      - "scripts/CICD-config/best-practices-rulesets/**"
+      - ".github/workflows/bpa.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/**/*.SemanticModel/**"
+      - "scripts/run_bpa.py"
+      - "scripts/CICD-config/best-practices-rulesets/**"
+      - ".github/workflows/bpa.yml"
+  workflow_dispatch:
+    inputs:
+      path:
+        description: >-
+          Optional: a *.SemanticModel folder or a folder to search,
+          relative to the repo root. Leave empty for all models.
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bpa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bpa:
+    name: Run Best Practice Analyzer
+    # Tabular Editor 2 is a .NET Framework app and needs Windows.
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Best Practice Analyzer
+        shell: pwsh
+        env:
+          # Passed through env, not inlined, so the input can't inject
+          # commands into the script.
+          MODEL_PATH: ${{ inputs.path }}
+          # Optional: pin a Tabular Editor release, e.g.
+          # https://github.com/TabularEditor/TabularEditor/releases/download/2.29.0/TabularEditor.Portable.zip
+          # TABULAR_EDITOR_DOWNLOAD_URL: ""
+        run: |
+          $bpaArgs = @()
+          if ($env:MODEL_PATH) { $bpaArgs += @('--path', $env:MODEL_PATH) }
+          python scripts/run_bpa.py @bpaArgs
