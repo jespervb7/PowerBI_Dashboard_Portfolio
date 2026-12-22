@@ -30,7 +30,7 @@ jobs:
   bpa:
     # Shared workflow: picks a Windows runner, installs Tabular Editor
     # and runs the bundled general BPA ruleset on every model.
-    uses: jespervb7/shared_actions/.github/workflows/powerbi-bpa.yml@v1
+    uses: jespervb7/shared_actions/.github/workflows/powerbi-bpa.yml@main
     with:
       path: ${{ inputs.path || 'src' }}
       # Optional: pin a Tabular Editor release for repeatable results.
