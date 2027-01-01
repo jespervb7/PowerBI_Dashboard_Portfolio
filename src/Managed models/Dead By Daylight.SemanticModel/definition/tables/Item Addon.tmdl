@@ -1,0 +1,35 @@
+table 'Item Addon'
+	lineageTag: c2a10d02-0c11-4ad1-bbbb-ea051bc06874
+
+	column 'Addon Key'
+		dataType: string
+		isHidden
+		isKey
+		isAvailableInMdx: false
+		lineageTag: be71120b-0c15-408e-add4-ca835d84d607
+		summarizeBy: none
+		sourceColumn: addon_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Addon Ingame Name'
+		dataType: string
+		lineageTag: 190bd902-c1fe-4a3f-8109-25f60c9da721
+		summarizeBy: none
+		sourceColumn: addon_ingame_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Item Addon' = m
+		mode: import
+		queryGroup: 'Model tables\Dimensions'
+		source =
+				let
+				  Source = addons,
+				  #"Choose columns" = Table.SelectColumns(Source, {"addon_id", "addon_ingame_name"}),
+				  #"Renamed Columns" = Table.RenameColumns(#"Choose columns", {{"addon_id", "addon_key"}})
+				in
+				  #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+

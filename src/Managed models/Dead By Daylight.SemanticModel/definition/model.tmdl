@@ -1,25 +1,55 @@
 model Model
 	culture: en-US
 	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
 	sourceQueryCulture: en-NL
 	valueFilterBehavior: independent
 	dataAccessOptions
 		legacyRedirects
 		returnErrorValuesAsNull
 
+queryGroup Staging
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Model tables'
+
+	annotation PBI_QueryGroupOrder = 1
+
+/// This folder holds all the fact tables loaded in the model
+queryGroup 'Model tables\Facts'
+
+	annotation PBI_QueryGroupOrder = 0
+
+/// This folder holds all the dimension tables
+queryGroup 'Model tables\Dimensions'
+
+	annotation PBI_QueryGroupOrder = 1
+
+/// Containts bridge tables loaded into the model
+queryGroup 'Model tables\Bridge'
+
+	annotation PBI_QueryGroupOrder = 2
+
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["games","survivors","items","item_type","killers","maps","addons"]
+annotation PBI_QueryOrder = ["games_stage","survivors","items","item_type","killers","maps","addons","SheetUrl","Games","Item Addon","Map","Survivor","Killer","Item","Bridge Addon","Date","_Measures"]
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","WebModelingEdit","TMDLView_Desktop"]
 
-ref table games
-ref table survivors
-ref table items
-ref table item_type
-ref table killers
-ref table maps
-ref table addons
+annotation __TEdtr = 1
+
+annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE"]}
+
+ref table Games
+ref table Map
+ref table 'Item Addon'
+ref table Survivor
+ref table Killer
+ref table Item
+ref table 'Bridge Addon'
+ref table Date
+ref table _Measures
 
 ref cultureInfo en-US
 
