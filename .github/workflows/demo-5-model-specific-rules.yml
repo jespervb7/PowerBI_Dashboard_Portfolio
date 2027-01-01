@@ -1,0 +1,19 @@
+name: "Demo 5: model with its own rules"
+
+# Checks one model that has its own rules file,
+# best_practices_semantic_model.json in the model's folder. Those rules
+# replace the general rules in .github/config for that model.
+#
+# The file has one rule with severity 2, so a violation gives a warning
+# and doesn't fail the check.
+
+on:
+  pull_request:
+
+jobs:
+  bpa:
+    uses: jespervb7/shared_actions/.github/workflows/bpa-check.yml@v1
+    with:
+      folder: src/Managed models
+      include: |
+        Sample - managed model with custom BPA rules*.SemanticModel
