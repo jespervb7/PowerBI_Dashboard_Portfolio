@@ -5,17 +5,19 @@ on:
     paths:
       - "src/**/*.SemanticModel/**"
       - ".github/workflows/bpa.yml"
+      - ".github/config/best_practices_semantic_model.json"
   push:
     branches: [main]
     paths:
       - "src/**/*.SemanticModel/**"
       - ".github/workflows/bpa.yml"
+      - ".github/config/best_practices_semantic_model.json"
   workflow_dispatch:
     inputs:
-      path:
+      folder:
         description: >-
-          Optional: a *.SemanticModel folder or a folder to search,
-          relative to the repo root. Leave empty for all models.
+          Optional: a folder to search for models, relative to the repo
+          root. Leave empty for all models.
         required: false
         default: ""
 
@@ -29,9 +31,9 @@ concurrency:
 jobs:
   bpa:
     # Shared workflow: picks a Windows runner, installs Tabular Editor
-    # and runs the bundled general BPA ruleset on every model.
-    uses: jespervb7/shared_actions/.github/workflows/powerbi-bpa.yml@main
+    # and runs BPA on every model. Rules come from the model's folder if
+    # it has a best_practices_semantic_model.json, otherwise from
+    # .github/config.
+    uses: jespervb7/shared_actions/.github/workflows/bpa-check.yml@v1
     with:
-      path: ${{ inputs.path || 'src' }}
-      # Optional: pin a Tabular Editor release for repeatable results.
-      # tabular-editor-download-url: https://github.com/TabularEditor/TabularEditor/releases/download/2.29.0/TabularEditor.Portable.zip
+      folder: ${{ inputs.folder || 'src' }}
