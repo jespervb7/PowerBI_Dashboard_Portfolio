@@ -13,13 +13,6 @@ on:
       - ".github/workflows/bpa.yml"
       - ".github/config/best_practices_semantic_model.json"
   workflow_dispatch:
-    inputs:
-      folder:
-        description: >-
-          Optional: a folder to search for models, relative to the repo
-          root. Leave empty for all models.
-        required: false
-        default: ""
 
 permissions:
   contents: read
@@ -36,4 +29,4 @@ jobs:
     # .github/config.
     uses: jespervb7/shared_actions/.github/workflows/bpa-check.yml@v1
     with:
-      folder: ${{ inputs.folder || 'src' }}
+      folder: src
