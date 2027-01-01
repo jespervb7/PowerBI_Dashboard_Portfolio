@@ -1,8 +1,8 @@
-name: "Demo 3: previous version (v1.1.0)"
+name: "Demo 3: older version (v1.1.0)"
 
-# The same check as demo 2, one release earlier. v1.1.0 has no results
-# table on the run's Summary page yet, only the annotations. The table
-# was added in v1.2.0.
+# The same check as demo 2 with an older release. v1.1.0 has no results
+# table on the run's Summary page (added in v1.2.0) and doesn't show
+# warnings in the pull request (added in v1.3.0).
 
 on:
   pull_request:
