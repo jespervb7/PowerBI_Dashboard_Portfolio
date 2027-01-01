@@ -1,0 +1,12 @@
+[
+  {
+    "ID": "TABLE_NEEDS_DESCRIPTION",
+    "Name": "[Documentation] Tables must have a description",
+    "Category": "Documentation",
+    "Description": "Describe what one row in the table stands for, so that report builders know how to use it.",
+    "Severity": 2,
+    "Scope": "Table, CalculatedTable",
+    "Expression": "string.IsNullOrWhitespace(Description)",
+    "CompatibilityLevel": 1200
+  }
+]
