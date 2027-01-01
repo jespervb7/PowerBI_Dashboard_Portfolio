@@ -1,0 +1,13 @@
+name: "Demo 4: managed models only"
+
+# Only checks the models in "src/Managed models". The model in
+# "src/Non-managed models" is left out.
+
+on:
+  pull_request:
+
+jobs:
+  bpa:
+    uses: jespervb7/shared_actions/.github/workflows/bpa-check.yml@v1
+    with:
+      folder: src/Managed models
