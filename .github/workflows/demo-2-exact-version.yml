@@ -1,0 +1,20 @@
+name: "Demo 2: exact version (v1.2.0)"
+
+# Pins the check to one release. It stays on v1.2.0 until someone changes
+# the version here, so a new release can't change the result.
+#
+# This calls the action itself. The shared workflow used in the other
+# demos always runs the newest script, whichever version you give it.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  bpa:
+    runs-on: windows-latest   # Tabular Editor 2 only runs on Windows
+    steps:
+      - uses: actions/checkout@v6
+      - uses: jespervb7/shared_actions/bpa-check@v1.2.0
