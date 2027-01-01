@@ -1,6 +1,7 @@
 table games
 	lineageTag: ab074876-163f-4e4a-9e83-a1ce83bbaa1f
 
+	/// First column of the source, not renamed yet
 	column Column1
 		dataType: string
 		lineageTag: 1e359397-08bc-4922-b781-725dc7af1fa7
