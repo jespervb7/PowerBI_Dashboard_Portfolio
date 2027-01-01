@@ -1,0 +1,18 @@
+name: "Demo 3: previous version (v1.1.0)"
+
+# The same check as demo 2, one release earlier. v1.1.0 has no results
+# table on the run's Summary page yet, only the annotations. The table
+# was added in v1.2.0.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  bpa:
+    runs-on: windows-latest   # Tabular Editor 2 only runs on Windows
+    steps:
+      - uses: actions/checkout@v6
+      - uses: jespervb7/shared_actions/bpa-check@v1.1.0
