@@ -1,0 +1,16 @@
+name: "Demo 1: minimum workflow"
+
+# The least a repository needs to check its semantic models. The shared
+# workflow does the rest: it picks a Windows runner, checks out this
+# repository, installs Tabular Editor and runs the Best Practice
+# Analyzer on every model.
+#
+# The rules come from this repository:
+# .github/config/best_practices_semantic_model.json
+
+on:
+  pull_request:
+
+jobs:
+  bpa:
+    uses: jespervb7/shared_actions/.github/workflows/bpa-check.yml@v1
